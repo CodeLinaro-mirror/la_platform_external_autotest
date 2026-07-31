@@ -12,7 +12,7 @@ METADATA = {
 }
 TEST_TYPE = 'Server'
 DEPENDENCIES = 'wificell, peripheral_wifi_state:WORKING'
-ATTRIBUTES = 'suite:bluetooth_wifi_testbed_update, suite:wificell_dut_validation'
+ATTRIBUTES = 'suite:wificell_dut_validation'
 
 
 def run(machine):
