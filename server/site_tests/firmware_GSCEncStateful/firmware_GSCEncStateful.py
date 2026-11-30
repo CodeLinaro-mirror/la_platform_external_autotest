@@ -47,6 +47,7 @@ class firmware_GSCEncStateful(FirmwareTest):
                 self._preserve_dev_image()
                 self.gsc.ccd_reset_and_wipe_tpm()
                 self._try_to_bring_dut_up()
+                self.gsc.ccd_reset_factory()
                 self.clear_set_gbb_flags(vboot.GBB_FLAG_FORCE_DEV_SWITCH_ON, 0)
                 self._try_to_bring_dut_up()
         finally:
@@ -103,6 +104,7 @@ class firmware_GSCEncStateful(FirmwareTest):
             raise error.TestNAError('Test can only be run on devices with '
                                     'access to the GSC console')
         self.fast_ccd_open(True)
+        self.gsc.ccd_reset_factory()
         self.clear_set_gbb_flags(self.test_clear_gbb, self.test_set_gbb)
         self._preserve_dev_image()
         self.gsc.ccd_reset_and_wipe_tpm()
